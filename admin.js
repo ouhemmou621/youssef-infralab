@@ -44,3 +44,13 @@ document.querySelector('#export').onclick = () => {
   status.textContent='Fichier exporté. Remplace projects-data.js sur GitHub pour publier.';
 };
 render();
+document.querySelector('#copy').onclick = async () => {
+  const code = 'window.portfolioProjects = '+JSON.stringify(items,null,2)+';\n';
+  try {
+    await navigator.clipboard.writeText(code);
+    status.textContent='Code copié. Colle-le dans projects-data.js sur GitHub.';
+  } catch {
+    const box=document.querySelector('#code-fallback'); box.hidden=false; box.value=code; box.focus(); box.select();
+    status.textContent='Copie le code sélectionné et colle-le dans projects-data.js.';
+  }
+};
