@@ -28,8 +28,10 @@ function render(){
  if(details){details.replaceChildren();if(!filtered.length)details.append(el('p','empty',currentLanguage==='fr'?'Aucun projet trouvé.':'No projects found.'));
  filtered.forEach((p,i)=>{const card=el('article','project-detail');card.id=p.id;
  const body=el('div','detail-body');body.append(el('div','tile-meta',(p.platform||'NETWORK LAB')+' · '+p.category),el('h2','',p.name),el('p','',p.description),el('p','sub',p.focus));
+ const study=caseStudies[p.id]?.[currentLanguage];
+ if(study){const section=el('dl','case-study');['caseGoal','caseApproach','caseOutput'].forEach((key,j)=>{section.append(el('dt','',tr(key)),el('dd','',study[j]));});body.append(section);}
  if(p.url && /^https?:\/\//i.test(p.url)){const a=el('a','inline-link',tr(p.url.includes('linkedin.com/')?'linkedinPost':'view'));a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';body.append(a);}
- if(p.image && /^project-[a-z0-9-]+\.(jpg|png|webp)$/.test(p.image)){const a=el('a','inline-link image-link',tr('fullImage'));a.href=p.image;a.target='_blank';a.rel='noopener noreferrer';body.append(a);}
+ if(p.image && (/^project-[a-z0-9-]+\.(jpg|png|webp)$/.test(p.image)||/^data:image\/(png|jpeg|webp);base64,/.test(p.image))){const b=el('button','inline-link image-link',tr('diagram'));b.type='button';b.onclick=()=>openDiagram(p.image,p.name);body.append(b);}
  card.append(artwork(p,i),body);details.append(card);});}
 }
 document.addEventListener('languagechange',render);
