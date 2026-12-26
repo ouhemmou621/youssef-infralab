@@ -1,7 +1,7 @@
 const storageKey='youssef-it-project-drafts-v1';
 let items;try{items=JSON.parse(localStorage.getItem(storageKey))||structuredClone(window.portfolioProjects||[]);}catch{items=structuredClone(window.portfolioProjects||[]);}
 let editing=null, imageData='', imageLoading=false;
-const fields=['name','category','platform','description','descriptionFr','focus','focusFr','url'];
+const fields=['name','nameFr','category','categoryFr','platform','description','descriptionFr','focus','focusFr','url'];
 const form=document.querySelector('#project-form'),status=document.querySelector('#status'),preview=document.querySelector('#image-preview'),clear=document.querySelector('#clear-image');
 function message(key){status.textContent=tr(key);}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(items));message('local');}catch{message('storageError');}}
