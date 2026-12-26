@@ -19,3 +19,56 @@
 .project-detail .card-art.has-image{height:clamp(220px,29vw,390px)}
 .image-link{display:inline-block;margin-left:14px}
 @media(max-width:760px){.project-detail .card-art.has-image{height:clamp(180px,52vw,300px)}}
+
+/* Network atlas visual system */
+.hero{
+ position:relative;
+ background:
+  url("contours.svg") right center / min(78vw,1000px) 100% no-repeat,
+  radial-gradient(ellipse at 79% 22%,#213b50 0,transparent 49%),
+  linear-gradient(120deg,#0a1422,#101c2d 65%,#0b1725);
+}
+.hero::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(#94c9da0c 1px,transparent 1px),linear-gradient(90deg,#94c9da0c 1px,transparent 1px);
+ background-size:32px 32px;
+ mask-image:linear-gradient(90deg,#0009,#000);
+}
+.hero::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url("grain.svg") repeat;opacity:.12;
+}
+.hero-grid{position:relative;z-index:1}
+.visual{
+ border:1px solid transparent;
+ background:linear-gradient(#0c1726,#0c1726) padding-box,
+  linear-gradient(135deg,#6eb8c5,#314e67 32%,#7779b6 70%,#45677c) border-box;
+ box-shadow:0 24px 65px #0005,0 0 40px #68b7c315;
+}
+.visual img{aspect-ratio:640 / 410;object-fit:contain;background:#0b1726}
+.visual-top,.visual-bottom{background:#102032}
+.hero h1 .accent{
+ color:transparent;background:linear-gradient(135deg,#8cf1df,#84bde5 55%,#b1a0ff);
+ background-clip:text;-webkit-background-clip:text;
+}
+.brand-icon{border-color:#527a83;background:linear-gradient(145deg,#244850,#1b2941)}
+.fact-strip{background:linear-gradient(115deg,#142436,#101b2b);border-color:#35495e}
+.fact-strip div{position:relative}
+.fact-strip div::before{content:"";position:absolute;top:0;left:22px;width:24px;height:2px;background:linear-gradient(90deg,#76e4da,#9d9afb)}
+.section-heading .eyebrow,.split .eyebrow,.contact-inner .eyebrow{display:flex;align-items:center;gap:7px}
+.section-heading .eyebrow::after,.split .eyebrow::after,.contact-inner .eyebrow::after{
+ content:"";width:44px;height:1px;background:linear-gradient(90deg,#77e4da,#77e4da00);
+}
+.project-tile,.project-detail{border-color:#304359}
+.project-tile:hover{box-shadow:0 12px 30px #0003}
+.card-art.has-image{background:#e9eef0}
+.tile-meta{letter-spacing:.13em}
+.band{background-color:#0e1928;background-image:linear-gradient(#8cb5cc08 1px,transparent 1px),linear-gradient(90deg,#8cb5cc08 1px,transparent 1px);background-size:32px 32px}
+.contact-band{background-image:url("contours.svg"),radial-gradient(ellipse at 85% 50%,#234254,#142438 50%,#111e30);background-position:right center;background-size:680px 100%,auto;background-repeat:no-repeat}
+.project-main .page-title{background:linear-gradient(100deg,#f1f5ff 30%,#9ce8df);background-clip:text;-webkit-background-clip:text;color:transparent}
+@media(max-width:760px){
+ .hero{background-size:100% 100%,auto,auto}
+ .hero::before{background-size:24px 24px}
+ .visual{border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){.project-tile:hover{transform:none}}
