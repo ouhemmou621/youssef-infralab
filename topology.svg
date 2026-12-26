@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 445" role="img" aria-label="Illustrative network topology">
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#243c53" stroke-width=".7"/></pattern>
+ <radialGradient id="glow"><stop stop-color="#16465a" stop-opacity=".7"/><stop offset="1" stop-color="#0b1929" stop-opacity="0"/></radialGradient>
+ <linearGradient id="device" x2="0" y2="1"><stop stop-color="#233e56"/><stop offset="1" stop-color="#102337"/></linearGradient>
+ <g id="router"><rect x="-42" y="-17" width="84" height="34" rx="9" fill="url(#device)" stroke="#55dadd" stroke-width="1.5"/><path d="M-23 0H23M-16 -5L-23 0l7 5M16 -5l7 5-7 5" fill="none" stroke="#71e8e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g id="switch"><rect x="-47" y="-15" width="94" height="30" rx="6" fill="url(#device)" stroke="#709dce" stroke-width="1.5"/><g fill="#081625" stroke="#6096b5" stroke-width="1"><rect x="-34" y="-5" width="11" height="10" rx="2"/><rect x="-19" y="-5" width="11" height="10" rx="2"/><rect x="-4" y="-5" width="11" height="10" rx="2"/><rect x="11" y="-5" width="11" height="10" rx="2"/></g><circle cx="34" cy="0" r="3" fill="#47e1df"/></g>
+ <g id="pc"><rect x="-18" y="-15" width="36" height="25" rx="4" fill="#132a40" stroke="#77a4d2" stroke-width="1.5"/><path d="M0 10v6m-10 0h20" stroke="#77a4d2" stroke-width="2"/><path d="M-12 4H12" stroke="#47e1df" opacity=".7"/></g>
+</defs>
+<rect width="600" height="445" fill="#0b1929"/><rect width="600" height="445" fill="url(#grid)"/><ellipse cx="300" cy="205" rx="290" ry="215" fill="url(#glow)"/>
+<g fill="none" stroke="#48c9d1" stroke-width="2" stroke-linejoin="round"><path d="M300 96V116H158V145M300 116H442V145"/><path d="M158 179V217H120V246M442 179V217H480V246"/><path d="M158 162H442" stroke-dasharray="6 5" opacity=".7"/><path d="M120 276V311H73V344M120 311H183V344M480 276V311H417V344M480 311H527V344" stroke="#729ecb"/></g>
+<g fill="#47e1df"><circle cx="300" cy="116" r="3"/><circle cx="120" cy="311" r="3"/><circle cx="480" cy="311" r="3"/></g>
+<path d="M265 92c-19 0-25-25-8-34 1-18 23-26 36-13 15-19 43-8 45 11 19-1 27 27 9 36z" fill="#19394c" stroke="#57d9dc" stroke-width="1.7"/>
+<use href="#router" x="158" y="162"/><use href="#router" x="442" y="162"/><use href="#switch" x="120" y="261"/><use href="#switch" x="480" y="261"/>
+<use href="#pc" x="73" y="358"/><use href="#pc" x="183" y="358"/><use href="#pc" x="417" y="358"/><use href="#pc" x="527" y="358"/>
+<g font-family="Consolas,monospace" font-size="11" text-anchor="middle" fill="#9db8ce" letter-spacing="1"><text x="300" y="81" fill="#b9f5f1">WAN</text><text x="158" y="197">RTR-01</text><text x="442" y="197">RTR-02</text><text x="300" y="153" fill="#63d9dc">LINK</text><text x="120" y="290">SW-01</text><text x="480" y="290">SW-02</text><text x="73" y="390">PC-01</text><text x="183" y="390">PC-02</text><text x="417" y="390">PC-03</text><text x="527" y="390">PC-04</text></g>
+</svg>
