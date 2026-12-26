@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Illustrative network topology">
+<defs>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#263c52" stroke-width=".7"/></pattern>
+<radialGradient id="glow"><stop stop-color="#1c4553"/><stop offset="1" stop-color="#0c1929"/></radialGradient>
+<linearGradient id="box" x2="0" y2="1"><stop stop-color="#28465b"/><stop offset="1" stop-color="#12283c"/></linearGradient>
+<g id="router"><rect x="-42" y="-17" width="84" height="34" rx="8" fill="url(#box)" stroke="#75e4d9" stroke-width="1.6"/><path d="M-23 0H23M-16 -5L-23 0l7 5M16 -5l7 5-7 5" fill="none" stroke="#75e4d9" stroke-width="2" stroke-linecap="round"/></g>
+<g id="switch"><rect x="-45" y="-14" width="90" height="28" rx="6" fill="url(#box)" stroke="#a1aaff" stroke-width="1.5"/><g fill="#101d30" stroke="#8aabe1"><rect x="-33" y="-5" width="11" height="10" rx="2"/><rect x="-18" y="-5" width="11" height="10" rx="2"/><rect x="-3" y="-5" width="11" height="10" rx="2"/><rect x="12" y="-5" width="11" height="10" rx="2"/></g><circle cx="33" r="3" fill="#75e4d9"/></g>
+<g id="pc"><rect x="-17" y="-14" width="34" height="24" rx="4" fill="#152c40" stroke="#91b7e4" stroke-width="1.5"/><path d="M0 10v6m-9 0h18" stroke="#91b7e4" stroke-width="2"/></g>
+</defs>
+<rect width="640" height="420" fill="url(#glow)"/><rect width="640" height="420" fill="url(#grid)"/>
+<g fill="none" stroke="#65cfcf" stroke-width="2" stroke-linejoin="round"><path d="M320 78V105H175V134M320 105H465V134"/><path d="M175 168V207H135V238M465 168V207H505V238"/><path d="M175 151H465" stroke-dasharray="6 5" opacity=".65"/></g>
+<g fill="none" stroke="#929ff3" stroke-width="1.8"><path d="M135 266V299H79V326M135 299H192V326M505 266V299H448V326M505 299H561V326"/></g>
+<g fill="#75e4d9"><circle cx="320" cy="105" r="3"/><circle cx="135" cy="299" r="3"/><circle cx="505" cy="299" r="3"/></g>
+<path d="M285 76c-19 0-25-23-8-33 2-18 24-25 37-13 16-18 43-8 45 10 19 0 26 26 8 36z" fill="#204355" stroke="#75e4d9" stroke-width="1.7"/>
+<use href="#router" x="175" y="151"/><use href="#router" x="465" y="151"/><use href="#switch" x="135" y="252"/><use href="#switch" x="505" y="252"/>
+<use href="#pc" x="79" y="340"/><use href="#pc" x="192" y="340"/><use href="#pc" x="448" y="340"/><use href="#pc" x="561" y="340"/>
+<g font-family="Consolas,monospace" font-size="11" letter-spacing="1" text-anchor="middle" fill="#abc0d7"><text x="320" y="64" fill="#c1f7ef">WAN</text><text x="175" y="185">RTR-01</text><text x="465" y="185">RTR-02</text><text x="320" y="143" fill="#75e4d9">CORE LINK</text><text x="135" y="282">SW-01</text><text x="505" y="282">SW-02</text><text x="79" y="375">PC-01</text><text x="192" y="375">PC-02</text><text x="448" y="375">PC-03</text><text x="561" y="375">PC-04</text></g>
+</svg>

@@ -1,32 +1,40 @@
-const projects = window.portfolioProjects || [];
-const element = (tag, className, text) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-};
-const cards = document.querySelector('#project-cards');
-if (cards) projects.forEach((p, i) => {
-  const card = element('a', 'project-card');
-  card.href = 'projects.html#' + encodeURIComponent(p.id);
-  const top = element('div', 'card-top');
-  top.append(element('span', 'micro', 'LAB ' + String(i+1).padStart(2,'0')), element('span','card-arrow','↗'));
-  card.append(top, element('h3','',p.name), element('p','',p.description), element('span','tag',p.category));
-  cards.append(card);
-});
-const details = document.querySelector('#project-details');
-if (details) projects.forEach((p,i) => {
-  const card = element('article','detail-card');
-  card.id = p.id;
-  card.append(element('div','eyebrow','LAB '+String(i+1).padStart(2,'0')+' / '+p.category),element('h2','',p.name),element('p','',p.description),element('p','muted',p.focus));
-  if (p.url && /^https?:\/\//i.test(p.url)) {
-    const link = element('a','text-link','View project ↗');
-    link.href = p.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    card.append(link);
-  }
-  details.append(card);
-});
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#navigation');
-toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!open)); nav.classList.toggle('open', !open); });
-nav?.addEventListener('click', e => { if (e.target.closest('a')) { toggle.setAttribute('aria-expanded','false'); nav.classList.remove('open'); } });
+const projects=window.portfolioProjects || [];
+const descriptionsFr={
+ospf:['Un lab personnel sur le routage OSPF et les topologies multi-routeurs.','Concepts de routage OSPF et documentation de la topologie.','Routage'],
+hsrp:['Un lab consacré à la redondance des passerelles.','Redondance des passerelles et documentation du lab.','Disponibilité'],
+mpls:['Un lab personnel sur l’architecture des réseaux MPLS.','Concepts MPLS et documentation de la topologie.','Transport'],
+vrf:['Un lab sur les instances de routage distinctes dans une infrastructure partagée.','Concepts VRF et documentation des instances de routage.','Routage virtuel']};
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+function content(p){const f=currentLanguage==='fr' && descriptionsFr[p.id];if(f)return {...p,description:f[0],focus:f[1],category:f[2]};return currentLanguage==='fr'?{...p,description:p.descriptionFr||p.description,focus:p.focusFr||p.focus}:p;}
+function artwork(p,i){
+ const box=el('div','card-art art-'+(i%4));
+ if(p.image && /^data:image\/(png|jpeg|webp);base64,/.test(p.image)){const img=el('img');img.src=p.image;img.alt=p.name;box.append(img);return box;}
+ const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 300 110');svg.setAttribute('aria-hidden','true');
+ const paths=['M150 24V44H66V69 M150 44H234V69','M66 69H234','M66 69V90H30 M234 69V90H270'];
+ paths.forEach(d=>{const n=document.createElementNS(ns,'path');n.setAttribute('d',d);n.setAttribute('fill','none');n.setAttribute('stroke','currentColor');n.setAttribute('stroke-width','1.5');svg.append(n);});
+ [[150,24],[66,69],[234,69]].forEach(([x,y])=>{const n=document.createElementNS(ns,'rect');Object.entries({x:x-22,y:y-10,width:44,height:20,rx:5,fill:'#16273e',stroke:'currentColor','stroke-width':1.5}).forEach(([k,v])=>n.setAttribute(k,v));svg.append(n);});
+ box.append(svg);return box;
+}
+function render(){
+ const cards=document.querySelector('#project-cards'),details=document.querySelector('#project-details');
+ const query=(document.querySelector('#search')?.value||'').toLowerCase().trim();
+ const platform=document.querySelector('#platform-filter')?.value||'';
+ const filtered=projects.map(content).filter(p=>(!query||[p.name,p.category,p.description,p.platform].join(' ').toLowerCase().includes(query))&&(!platform||(p.platform||'Other')===platform));
+ if(cards){cards.replaceChildren();filtered.slice(0,4).forEach((p,i)=>{
+  const card=el('a','project-tile');card.href='projects.html#'+encodeURIComponent(p.id);
+  const body=el('div','tile-body');body.append(el('div','tile-meta',(p.platform||'NETWORK LAB')+' · '+String(i+1).padStart(2,'0')),el('h3','',p.name),el('p','',p.description),el('span','pill',p.category));
+  card.append(artwork(p,i),body);cards.append(card);
+ });}
+ if(details){details.replaceChildren();if(!filtered.length)details.append(el('p','empty',currentLanguage==='fr'?'Aucun projet trouvé.':'No projects found.'));
+ filtered.forEach((p,i)=>{const card=el('article','project-detail');card.id=p.id;
+ const body=el('div','detail-body');body.append(el('div','tile-meta',(p.platform||'NETWORK LAB')+' · '+p.category),el('h2','',p.name),el('p','',p.description),el('p','sub',p.focus));
+ if(p.url && /^https?:\/\//i.test(p.url)){const a=el('a','inline-link',tr('view'));a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';body.append(a);}
+ card.append(artwork(p,i),body);details.append(card);});}
+}
+document.addEventListener('languagechange',render);
+document.querySelector('#search')?.addEventListener('input',render);
+document.querySelector('#platform-filter')?.addEventListener('change',render);
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#navigation');
+toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);});
+nav?.addEventListener('click',e=>{if(e.target.closest('a')){toggle.setAttribute('aria-expanded','false');nav.classList.remove('open');}});
+render();
