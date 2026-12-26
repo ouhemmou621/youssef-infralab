@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projets | Youssef IT</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">Y<span>O</span></span><span>Youssef IT</span></a><a class="text-link" href="index.html">← Accueil</a></div></header>
+<main class="wrap section admin">
+<div class="eyebrow">GESTION LOCALE</div><h1>Mes projets</h1>
+<p class="muted">Ajoute et modifie tes projets ici. Les brouillons restent dans ce navigateur. Pour les rendre publics, exporte projects-data.js puis remplace ce fichier sur GitHub.</p>
+<div class="admin-layout"><section class="detail-card"><h2 id="form-title">Ajouter un projet</h2>
+<form id="project-form">
+<label>Nom du projet<input id="name" required maxlength="100" placeholder="Ex. Campus Network"></label>
+<label>Catégorie<input id="category" required maxlength="60" placeholder="Ex. Routing"></label>
+<label>Description<textarea id="description" required maxlength="600" rows="3"></textarea></label>
+<label>Ce que j’ai appris / détails<textarea id="focus" maxlength="600" rows="3"></textarea></label>
+<label>Lien du projet (facultatif)<input id="url" type="url" placeholder="https://github.com/..."></label>
+<div class="actions"><button class="button primary" type="submit">Enregistrer</button><button class="button secondary" id="cancel" type="button" hidden>Annuler</button></div>
+</form></section>
+<section class="detail-card"><h2>Liste des projets</h2><div id="admin-list"></div><div class="actions"><button id="export" class="button primary">Exporter projects-data.js</button></div><p class="muted">Sur GitHub, ouvre le dépôt, sélectionne projects-data.js, puis remplace son contenu par le fichier exporté. Valide les modifications avec Commit changes.</p><a class="text-link" href="https://github.com/ouhemmou621/youssef-infralab/edit/main/projects-data.js" target="_blank" rel="noopener noreferrer">Ouvrir l’éditeur GitHub ↗</a><p id="status" role="status"></p></section></div>
+</main><script src="projects-data.js"></script><script src="admin.js"></script></body></html>
